@@ -168,7 +168,7 @@ Run Detached (Daemon)\
 Close Detached Session\
 `screen -X -S <pid,socket> quit`
 
-# Samba
+### Samba
 
 Make Share Directory\
 `mkdir /home/<USER>/ServerShareDirectory/`

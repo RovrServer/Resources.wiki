@@ -127,11 +127,13 @@ Unmount\
 >`sudo apt-get upgrade`\
 >`sudo apt-get autoremove`
 
-# Upgrade Proxmox VE 7.4 to 8.0
+# Linux Apps
+
+### Upgrade Proxmox VE 7.4 to 8.0
 
 >`bash -c "$(wget -qLO - https://github.com/tteck/Proxmox/raw/main/misc/pve8-upgrade.sh)"`
 
-# Using Screen
+### Using Screen
 
 Install\
 `sudo apt-get install screen`

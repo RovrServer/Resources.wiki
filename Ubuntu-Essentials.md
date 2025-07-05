@@ -31,6 +31,8 @@ Change Password `passwd <user>`
 
 Give Sudo Permissions `usermod -aG sudo <user>`
 
+Change Hostname  `hostnamectl set-hostname new-hostname`
+
 ### File Management
 Make Folder `sudo mkdir <dir>`
 
@@ -65,9 +67,7 @@ Add Repository `sudo apt-add-repository <repo>`
 
 Fix dpkg `sudodpkg --configure -a -fix dpkg`
 
-### Disk Management
-
-Format
+### Disk Formatting
 
 >`sudo mkfs -t ext4 /dev/sdXXX`\
 >`mkfs <options> <-t type fs-options> device <size>`\
@@ -83,14 +83,12 @@ Mount `sudo mount /dev/sdXXX <dir/file>`
 
 Unmount `sudo umount /dev/sdXXX` or `sudo umount <dir/file>`
 
-Fix NTFS Permissions
+### Fix NTFS Permissions
 
 >`local=_US.UTF-8`
 
-Clear out Ubuntu Software   
+### Clear out Ubuntu Software   
 
 >`sudo apt-get update`\
 >`sudo apt-get upgrade`\
 >`sudo apt-get autoremove`
-
-Change Hostname  `hostnamectl set-hostname new-hostname`

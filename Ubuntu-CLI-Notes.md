@@ -187,7 +187,7 @@ Modify Samba config\
 > create mask = 0775\
 > directory mask = 0775
 
-### Setup Samba Users
+Setup Samba Users
 
 > `sudo useradd shares -G smbgrp`\
 > `sudo smbpasswd -a username`\
@@ -196,7 +196,7 @@ Modify Samba config\
 > `sudo ufw allow samba`\
 > `sudo service smbd restart`
 
-### CIFS
+CIFS
 
 > `sudo apt install cifs-utils`\
 > `mkdir /<mount directory>`\

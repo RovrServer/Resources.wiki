@@ -128,15 +128,25 @@ Mount\
 Unmount\
 `sudo umount /dev/sdXXX` or `sudo umount <dir/file>`
 
-### Fix NTFS Permissions
-
-> local=_US.UTF-8
+# Minor CLI Fixes
 
 ### Clear out Ubuntu Software   
 
 >`sudo apt-get update`\
 >`sudo apt-get upgrade`\
 >`sudo apt-get autoremove`
+
+### Fix NTFS Permissions
+
+> local=_US.UTF-8
+
+### Enable Keyboard Backlight
+
+Keyboard On\
+`xset led on`
+
+Keyboard Off\
+`xset led off`
 
 # Linux Apps
 
@@ -238,3 +248,14 @@ Create run.sh
 > #!/bin/bash\
 > \
 > screen java -Xmx6G -Xms1G -jar spigot.jar nogui
+
+### Modify PDFs (PDFtk)
+
+Install\
+`sudo apt-get install pdftk`
+
+Output File Details \
+`pdftk <pdf> data_dump output <txt>`
+
+Update File Info\
+pdftk <pdf> update_info <txt> output <pdfcopy>

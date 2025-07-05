@@ -44,8 +44,19 @@ Change Password\
 Give Sudo Permissions\
 `usermod -aG sudo <user>`
 
+### SSH and Hostname 
+
 Change Hostname\
 `hostnamectl set-hostname new-hostname`
+
+Generate SSH Keys\
+`ssh-keygen`​
+
+> [!NOTE]
+> Public Key: .pub\
+> SSH Keyfile: .ppk\
+> Private Key: .id_rsa\
+> authorized_hosts: external servers (add public key)
 
 ### File Management
 
@@ -119,7 +130,7 @@ Unmount\
 
 ### Fix NTFS Permissions
 
->`local=_US.UTF-8`
+> local=_US.UTF-8
 
 ### Clear out Ubuntu Software   
 
@@ -129,11 +140,12 @@ Unmount\
 
 # Linux Apps
 
-### Upgrade Proxmox VE 7.4 to 8.0
+### Proxmox VE
 
+Upgrade Proxmox VE 7.4 to 8.0\
 >`bash -c "$(wget -qLO - https://github.com/tteck/Proxmox/raw/main/misc/pve8-upgrade.sh)"`
 
-### Using Screen
+### Screen
 
 Install\
 `sudo apt-get install screen`
@@ -155,3 +167,74 @@ Run Detached (Daemon)\
 
 Close Detached Session\
 `screen -X -S <pid,socket> quit`
+
+# Samba
+
+Make Share Directory\
+`mkdir /home/<USER>/ServerShareDirectory/`
+ 
+Modify Samba config\
+`sudo nano /etc/samba/smb.conf`
+
+>[ServerShareName]
+> 
+> comment = Shared Directory\
+> path = /mnt/ServerShareDirectory\
+> browseable = yes\
+> read only = no\
+> guest ok = no\
+> valid users = <USER>\
+> create mask = 0775\
+> directory mask = 0775
+
+### Setup Samba Users
+
+> `sudo useradd shares -G smbgrp`\
+> `sudo smbpasswd -a username`\
+> `sudo chown <user>:<group> <dev>`\
+> `sudo chown <user>:<group> <path>`\
+> `sudo ufw allow samba`\
+> `sudo service smbd restart`
+
+### CIFS
+
+> `sudo apt install cifs-utils`\
+> `mkdir /<mount directory>`\
+> `sudo mount -t cifs -o username=<USER> //<serverip/ServerShareName>/<ServerShareDirectory>`
+
+> [!NOTE]
+> Make Directory as user NOT root
+
+Modify /etc/fstab\
+`sudo nano /etc/fstab`
+
+> //<serverip/share> <path> cifs <users> 0 0
+
+# Minecraft (Spigot)
+
+### Different Minecraft Java Versions
+Tekkit 1.6.4 (Java 7)\
+`sudo apt install openjdk-7-jre-headless`\
+MC 1.0-1.11.1 (java 7)\
+`sudo apt install openjdk-7-jre-headless`\
+MC 1.12-1.16.5 (Java 8)\
+`sudo apt install openjdk-8-jre-headless`\
+MC 1.17-1.17.1 (Java 16)\
+`sudo apt install openjdk-16-jre-headless`\
+MC 1.18+ (Java 17)\
+`sudo apt-get install openjdk-17-jre-headless`
+
+Make Minecraft Server Directory
+
+> `mkdir ~/Minecraft/ServerName/version`\
+> `cd ~/Minecraft/ServerName/version`\
+> `sudo wget "https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar"`
+
+Run Script\
+`java -jar BuildTools.jar --rev latest`
+
+Create run.sh
+
+> #!/bin/bash\
+> \
+> screen java -Xmx6G -Xms1G -jar spigot.jar nogui

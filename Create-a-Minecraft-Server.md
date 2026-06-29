@@ -104,12 +104,7 @@ To follow security best practices, do not run the server as ROOT. Create a dedic
 ### Create a Dedicated Minecraft User
 
 ```bash
-# Best for running multiple Minecraft Versions and Security
-
-# Create a Minecraft user
 sudo adduser --system --group --home /opt/minecraft minecraft
-
-# Create separate directory tracks for versions
 sudo mkdir -p /opt/minecraft/server
 sudo chown -R minecraft:minecraft /opt/minecraft
 
@@ -127,10 +122,9 @@ cd /opt/minecraft/server
 
 ```
 
-### Option A. For the Latest Vanilla Minecraft Version:
+### Option A. For the Latest Vanilla Minecraft Version (6/26):
 
 ```bash
-# Fetches the official latest vanilla server jar (26.2 as of June 2026)
 wget https://piston-data.mojang.com/v1/objects/823e2250d24b3ddac457a60c92a6a941943fcd6a/server.jar -O server.jar
 
 ```
@@ -138,18 +132,25 @@ wget https://piston-data.mojang.com/v1/objects/823e2250d24b3ddac457a60c92a6a9419
 ### Option B. For the Latest Spigot Version:
 
 ```bash
-# Fetches the official latest spigot server jar
 wget https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
 
 ```
 
-### Option B. For the Latest Spigot Version:
+### Option C. For Tekkit Main:
 
 ```bash
-# Fetches the official latest spigot server jar
-wget https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
+wget https://mirror.technicpack.net/Technic/servers/tekkitmain/Tekkit_Server_v1.2.9e.zip
+sudo unzip Tekkit_Server_v1.2.9e.zip
+sudo rm Tekkit_Server_v1.2.9e.zip
 
 ```
+
+### Option D. For Tekkit 2
+
+```bash
+sudo wget https://mirror.technicpack.net/Technic/servers/tekkit-2/Tekkit_2_Server_v1.2.4.zip
+sudo unzip Tekkit_2_Server_v1.2.4.zip
+sudo rm Tekkit_2_Server_v1.2.4.zip
 
 ---
 

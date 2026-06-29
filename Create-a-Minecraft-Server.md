@@ -29,44 +29,59 @@ Minecraft's transition over the years requires matching the server version to th
 
 | Minecraft Version | Required Java Version | Ubuntu Package |
 | --- | --- | --- |
-| **1.20.5+** | Java 21 | `openjdk-21-jre-headless` |
+| **1.26.1-Current** | Java 25 | `openjdk-25-jdk / openjdk-25-jre` |
+| **1.20.5-25.X** | Java 21 | `openjdk-21-jre-headless` |
 | **1.17 to 1.20.4** | Java 17 | `openjdk-17-jre-headless` |
 | **1.12-1.16.5** | Java 8 | `openjdk-8-jre-headless` |
 | **1.0-1.11.1** | Java 7 | `openjdk-7-jre-headless` |
-| **Tekkit 1.6.4** | Java 7 | `openjdk-7-jre-headless` |
+| **Tekkit 2 1.12.2** | Java 8 | `openjdk-8-jre-headless` |
+| **Tekkit Main 1.6.4** | Java 7 | `openjdk-7-jre-headless` |
 
-### Option 1: For Data-Driven Modern Minecraft 1.20.5 to Current Release
+### Option A: For Yearly Update Minecraft 26.0 to Current Release
+
+```bash
+sudo apt install openjdk-25-jdk && openjdk-25-jre -y
+
+```
+
+### Option B: For Data-Driven Modern Minecraft 1.20.5 to 25.X
 
 ```bash
 sudo apt install openjdk-21-jre-headless -y
 
 ```
 
-### Option 2: For Caves, Cliffs and Controversy Age Minecraft 1.17 to 1.20.4
+### Option C: For Caves, Cliffs and Controversy Age Minecraft 1.17 to 1.20.4
 
 ```bash
 sudo apt install openjdk-17-jre-headless -y
 
 ```
 
-### Option 3: For Renaissance and Dark Age Minecraft 1.12-1.16.5
+### Option D: For Renaissance and Dark Age Minecraft 1.12-1.16.5
 
 ```bash
 sudo apt install openjdk-8-jre-headless -y
 
 ```
 
-### Option 4: For Release and Silver Age Minecraft 1.0-1.11.1
+### Option E: For Release and Silver Age Minecraft 1.0-1.11.1
+
+```bash
+sudo apt install openjdk-7-jre-headless -y
+
+```
+### Option F: For Tekkit 2
 
 ```bash
 sudo apt install openjdk-8-jre-headless -y
 
 ```
 
-### Option 5: For Tekkit Minecraft 
+### Option G: For Tekkit Main
 
 ```bash
-sudo apt install openjdk-8-jre-headless -y
+sudo apt install openjdk-7-jre-headless -y
 
 ```
 
@@ -79,7 +94,7 @@ sudo apt install openjdk-8-jre-headless -y
 To follow security best practices, do not run the server as ROOT. Create a dedicated service user and build the directory tree.
 
 
-### Option A. Create a Dedicated Minecraft User
+### Create a Dedicated Minecraft User
 
 ```bash
 # Best for running multiple Minecraft Versions and Security
@@ -93,13 +108,6 @@ sudo chown -R minecraft:minecraft /opt/minecraft
 
 ```
 
-### Option B. Use current USER profile
-```bash
-
-# Best for running one Minecraft Version
-# Do not use ROOT user
-
-```
 ## 3. Server Deployment
 
 ### Download the Server Binary
@@ -112,15 +120,29 @@ cd /opt/minecraft/server
 
 ```
 
-**For the Latest Version:**
+### Option A. For the Latest Vanilla Minecraft Version:
 
 ```bash
-# Fetches the official latest vanilla server jar
-wget https://piston-data.mojang.com/v1/objects/841ad501b1da3deb4dae301e0056d34aec330209/server.jar -O server.jar
+# Fetches the official latest vanilla server jar (26.2 as of June 2026)
+wget https://piston-data.mojang.com/v1/objects/823e2250d24b3ddac457a60c92a6a941943fcd6a/server.jar -O server.jar
 
 ```
 
-*(Note: If tracking a specific historic variant or a mod engine like Forge/Fabric, replace the URL above with the target version download link from trusted mirrors like mcversions.net or the respective modding frameworks).*
+### Option B. For the Latest Spigot Version:
+
+```bash
+# Fetches the official latest spigot server jar
+wget https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
+
+```
+
+### Option B. For the Latest Spigot Version:
+
+```bash
+# Fetches the official latest spigot server jar
+wget https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar
+
+```
 
 ---
 

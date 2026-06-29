@@ -1,5 +1,4 @@
 # Welcome to RovrServer Wiki
-Free and easy informational guides for all
 
 # Business Sites
 [[https://rovrtechsupport.com|RovrTechSupport]]
@@ -23,4 +22,6 @@ Free and easy informational guides for all
 [[reference:nukenetos|Build NukeNetOS]]
 
 # Minecraft Server IP
+RovrCraft (defunct)
 mc.rovrserver.com
+Rest In Peace (2011-2017)

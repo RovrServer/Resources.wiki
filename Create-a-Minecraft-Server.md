@@ -74,15 +74,17 @@ sudo apt install openjdk-8-jre-headless -y
 
 ---
 
-## 2. Server Deployment
+## 2. User Configuration
 
-To follow security best practices, do not run the server as `root`. Create a dedicated service user and build the directory tree.
+To follow security best practices, do not run the server as ROOT. Create a dedicated service user and build the directory tree.
 
 
-## Option A. Create a dedicated Minecraft User (Best for running Multiple Minecraft Versions)
+### Option A. Create a Dedicated Minecraft User
 
 ```bash
-# Create a minecraft user
+# Best for running multiple Minecraft Versions and Security
+
+# Create a Minecraft user
 sudo adduser --system --group --home /opt/minecraft minecraft
 
 # Create separate directory tracks for versions
@@ -91,11 +93,14 @@ sudo chown -R minecraft:minecraft /opt/minecraft
 
 ```
 
-## Option B. Use current USER profile
+### Option B. Use current USER profile
 ```bash
+
+# Best for running one Minecraft Version
 # Do not use ROOT user
 
 ```
+## 3. Server Deployment
 
 ### Download the Server Binary
 
@@ -119,7 +124,7 @@ wget https://piston-data.mojang.com/v1/objects/841ad501b1da3deb4dae301e0056d34ae
 
 ---
 
-## 3. Accept the EULA & Initial Launch
+## 4. Accept the EULA & Initial Launch
 
 The first initialization will deliberately fail in order to generate the configuration files.
 
@@ -134,7 +139,7 @@ sed -i 's/eula=false/eula=true/g' eula.txt
 
 ---
 
-## 4. Operational Scripts & Maintenance
+## 5. Operational Scripts & Maintenance
 
 Create a start script to easily manage allocation strings and headless run parameters.
 
@@ -161,7 +166,7 @@ chmod +x start.sh
 
 ---
 
-## 5. Running the Server Interactively
+## 6. Running the Server Interactively
 
 To maintain persistence while allowing terminal disconnects, execute the instance inside a named `screen` wrapper:
 

@@ -37,43 +37,49 @@ Minecraft's transition over the years requires matching the server version to th
 | **Tekkit 2 1.12.2** | Java 8 | `openjdk-8-jre-headless` |
 | **Tekkit Main 1.6.4** | Java 7 | `openjdk-7-jre-headless` |
 
-### Option A: For Yearly Update Minecraft 26.0 to Current Release
+### Option A: For Yearly Update Minecraft
 
 ```bash
+# 26.0 to Current Release
 sudo apt install openjdk-25-jdk && openjdk-25-jre -y
 
 ```
 
-### Option B: For Data-Driven Modern Minecraft 1.20.5 to 25.X
+### Option B: For Data-Driven Modern Minecraft
 
 ```bash
+# 1.20.5 to 25.X
 sudo apt install openjdk-21-jre-headless -y
 
 ```
 
-### Option C: For Caves, Cliffs and Controversy Age Minecraft 1.17 to 1.20.4
+### Option C: For Caves, Cliffs and Controversy Age Minecraft
 
 ```bash
+# 1.17 to 1.20.4
 sudo apt install openjdk-17-jre-headless -y
 
 ```
 
-### Option D: For Renaissance and Dark Age Minecraft 1.12-1.16.5
+### Option D: For Renaissance and Dark Age Minecraft
 
 ```bash
+# 1.12-1.16.5
 sudo apt install openjdk-8-jre-headless -y
 
 ```
 
-### Option E: For Release and Silver Age Minecraft 1.0-1.11.1
+### Option E: For Release and Silver Age Minecraft
 
 ```bash
+# 1.0-1.11.1
 sudo apt install openjdk-7-jre-headless -y
 
 ```
 ### Option F: For Tekkit 2
 
 ```bash
+# Version 1.12.2
 sudo apt install openjdk-8-jre-headless -y
 
 ```
@@ -81,6 +87,7 @@ sudo apt install openjdk-8-jre-headless -y
 ### Option G: For Tekkit Main
 
 ```bash
+# Version 1.6.4
 sudo apt install openjdk-7-jre-headless -y
 
 ```

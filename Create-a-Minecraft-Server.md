@@ -27,15 +27,15 @@ sudo ufw reload
 
 Minecraft's transition over the years requires matching the server version to the correct Java Runtime Environment (JRE). **Choose and run only the command blocks that correspond to your target Minecraft version:**
 
-| Minecraft Version | Required Java Version | Ubuntu Package |
-| --- | --- | --- |
-| **1.26.1-Current** | Java 25 | `openjdk-25-jdk / openjdk-25-jre` |
-| **1.20.5-25.X** | Java 21 | `openjdk-21-jre-headless` |
-| **1.17 to 1.20.4** | Java 17 | `openjdk-17-jre-headless` |
-| **1.12-1.16.5** | Java 8 | `openjdk-8-jre-headless` |
-| **1.0-1.11.1** | Java 7 | `openjdk-7-jre-headless` |
-| **Tekkit 2 1.12.2** | Java 8 | `openjdk-8-jre-headless` |
-| **Tekkit Main 1.6.4** | Java 7 | `openjdk-7-jre-headless` |
+| Option | Minecraft Version | Required Java Version | Ubuntu Package |
+| --- | --- | --- | --- |
+| A | **1.26.1-Current** | Java 25 | `openjdk-25-jdk / openjdk-25-jre` |
+| B | **1.20.5-25.X** | Java 21 | `openjdk-21-jre-headless` |
+| C | **1.17 to 1.20.4** | Java 17 | `openjdk-17-jre-headless` |
+| D | **1.12-1.16.5** | Java 8 | `openjdk-8-jre-headless` |
+| E | **1.0-1.11.1** | Java 7 | `openjdk-7-jre-headless` |
+| F | **Tekkit 2 1.12.2** | Java 8 | `openjdk-8-jre-headless` |
+| G | **Tekkit Main 1.6.4** | Java 7 | `openjdk-7-jre-headless` |
 
 ### Option A: For Yearly Update Minecraft
 

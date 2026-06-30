@@ -152,17 +152,12 @@ sudo wget https://mirror.technicpack.net/Technic/servers/tekkit-2/Tekkit_2_Serve
 sudo unzip Tekkit_2_Server_v1.2.4.zip
 sudo rm Tekkit_2_Server_v1.2.4.zip
 
----
-
 ## 4. Accept the EULA & Initial Launch
 
 The first initialization will deliberately fail in order to generate the configuration files.
 
 ```bash
-# Initial execution to generate files
 java -Xmx1024M -Xms1024M -jar server.jar nogui
-
-# Accept the EULA via sed string replacement
 sed -i 's/eula=false/eula=true/g' eula.txt
 
 ```
@@ -182,7 +177,7 @@ Paste the following configuration block into `start.sh`. Adjust `-Xmx` (Maximum 
 
 ```bash
 #!/bin/bash
-# Adjust memory allocation (e.g., 4G for 4 Gigabytes) as required by world scope
+
 java -Xmx4G -Xms4G -jar server.jar nogui
 
 ```
